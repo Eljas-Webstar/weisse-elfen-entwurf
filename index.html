@@ -216,8 +216,8 @@ body:has(.rechtsseite:target) .startseite{display:none}
 .rechtsseite ul{padding-left:20px;margin:8px 0}
 .zurueck{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:600;color:var(--accent)}
 
-/* Leiste unten am Handy */
-.handy-leiste{display:none}
+/* Kontaktknöpfe in der Kopfleiste am Handy */
+.kopf-handy{display:none}
 
 @media (max-width:980px){
   .nav{display:none}
@@ -255,10 +255,13 @@ body:has(.rechtsseite:target) .startseite{display:none}
   .ueber .bild::after{display:none}
   .lead{font-size:17px}
   .fuss .raster{grid-template-columns:1fr;gap:32px}
-  .handy-leiste{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:30;
-    padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(29,27,43,.08)}
-  .handy-leiste .btn{min-height:50px;padding:0 10px;font-size:15.5px}
-  .fuss{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+  .kopf .wrap{gap:10px}
+  .kopf-handy{display:flex;gap:8px;margin-left:auto}
+  .kopf .kopf-handy .btn{display:inline-flex;min-height:48px;padding:0 12px;gap:6px;font-size:14.5px}
+}
+@media (max-width:380px){
+  .marke img{height:40px}
+  .kopf .kopf-handy .btn{padding:0 10px;font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.leistung,.weg{transition:none}}
 .entwurf-hinweis{background:#FFF3C4;color:#5C4500;text-align:center;font:600 13px/1.4 var(--sans);padding:7px 16px}
@@ -307,6 +310,10 @@ body:has(.rechtsseite:target) .startseite{display:none}
       <a href="#kontakt">Kontakt</a>
     </nav>
     <a class="btn btn-voll" href="tel:+4916096592484"><svg class="ico"><use href="#i-tel"/></svg><span class="zahl">0160 96592484</span></a>
+    <div class="kopf-handy" aria-label="Schnellkontakt">
+      <a class="btn btn-voll" href="tel:+4916096592484"><svg class="ico"><use href="#i-tel"/></svg>Anrufen</a>
+      <a class="btn btn-wa" href="https://wa.me/4916096592484?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Ihre%20Alltagshilfe." target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a>
+    </div>
   </div>
 </header>
 
@@ -702,11 +709,6 @@ body:has(.rechtsseite:target) .startseite{display:none}
     </div>
   </div>
 </footer>
-
-<nav class="handy-leiste" aria-label="Schnellkontakt">
-  <a class="btn btn-voll" href="tel:+4916096592484"><svg class="ico"><use href="#i-tel"/></svg>Anrufen</a>
-  <a class="btn btn-wa" href="https://wa.me/4916096592484?text=Guten%20Tag%2C%20ich%20interessiere%20mich%20f%C3%BCr%20Ihre%20Alltagshilfe." target="_blank" rel="noopener"><svg class="ico"><use href="#i-chat"/></svg>WhatsApp</a>
-</nav>
 
 <script>
 (function(){
